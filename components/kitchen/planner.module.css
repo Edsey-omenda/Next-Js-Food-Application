@@ -1,0 +1,10 @@
+.week { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); gap: 1.25rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.slot { margin-top: 1rem; }
+.slot label { display: block; margin-bottom: 0.3rem; color: #ffb45e; font-weight: bold; }
+.slot select { width: 100%; min-height: 2.75rem; margin-bottom: 0.3rem; padding: 0.4rem 0.6rem; border: 1px solid #7c8290; border-radius: 4px; background: #1c2027; color: #ddd6cb; font: inherit; }
+@media print {
+  .week { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .week li { padding: 1rem; break-inside: avoid; }
+  .slot { margin-top: 0.5rem; }
+  .slot select { min-height: 2.25rem; margin-bottom: 0; appearance: none; }
+}

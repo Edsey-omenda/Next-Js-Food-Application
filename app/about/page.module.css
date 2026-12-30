@@ -1,0 +1,4 @@
+.text { font-size: 1.2rem; line-height: 1.6; }
+.text details { padding: 0.25rem 0; border-bottom: 1px solid #59453c; }
+.text summary { padding: 0.75rem 0; font-weight: bold; cursor: pointer; }
+.text details p { margin: 0 0 1rem; }

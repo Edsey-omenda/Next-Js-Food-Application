@@ -1,0 +1,4 @@
+.save { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: rgba(28, 18, 14, 0.85); cursor: pointer; }
+.save svg { width: 1.5rem; fill: none; stroke: #ffd0a3; stroke-width: 2; }
+.save:hover { background: #4a3126; }
+.on svg { fill: #f9572a; stroke: #f9572a; }

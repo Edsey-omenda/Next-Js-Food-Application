@@ -1,75 +1,24 @@
-.header {
-  display: flex;
-  gap: 3rem;
-  margin: 3rem auto;
-  width: 90%;
-  max-width: 75rem;
+.header { display: flex; align-items: center; gap: 3rem; width: 90%; max-width: 75rem; margin: 3rem auto; }
+.slideshow { flex: 0 1 40rem; height: 27rem; }
+.hero { flex: 1; min-width: 0; color: #ddd6cb; font-size: 1.4rem; }
+.hero h1 { margin: 0; background: linear-gradient(90deg, #f9572a, #ffc905); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-family: "Montserrat", sans-serif; font-size: clamp(1.75rem, 4vw, 2.4rem); letter-spacing: 0.1rem; line-height: 1.25; text-transform: uppercase; }
+.search label { display: block; margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: bold; }
+.search div { display: flex; gap: 0.5rem; }
+.search input { flex: 1; min-width: 0; min-height: 2.75rem; padding: 0.5rem 0.9rem; border: 1px solid #7c8290; border-radius: 0.5rem; background: #1c2027; color: #ddd6cb; font: inherit; font-size: 1.1rem; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 1.5rem; font-size: 1.2rem; }
+.cta a { padding: 0.5rem 0; color: #ffa53a; font-weight: bold; }
+.shortcuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.shortcuts a { display: block; padding: 1.5rem; border: 1px solid #8f3a09; border-radius: 8px; background: linear-gradient(90deg, #59453c, #8f3a09); color: #fff; font-family: "Montserrat", sans-serif; font-size: 1.2rem; font-weight: bold; text-decoration: none; }
+.shortcuts a:hover { border-color: #ffb45e; }
+.shortcuts span { display: block; margin-top: 0.4rem; color: #ffd9b8; font-family: "Quicksand", sans-serif; font-size: 1rem; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 2rem; margin: 0; padding: 0; counter-reset: step; list-style: none; }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); color: #ff8a05; font-family: "Montserrat", sans-serif; font-size: 2.5rem; font-weight: bold; }
+.steps h3 { margin: 0; font-family: "Montserrat", sans-serif; font-size: 1.3rem; }
+.steps p { font-size: 1.1rem; line-height: 1.5; }
+@media (max-width: 1000px) {
+  .header { flex-direction: column; align-items: stretch; gap: 1.5rem; margin-top: 1.5rem; }
+  .slideshow { flex: none; height: clamp(14rem, 55vw, 25rem); }
 }
-
-.slideshow {
-  width: 40rem;
-  height: 25rem;
-}
-
-.hero {
-  color: #ddd6cb;
-  font-size: 1.5rem;
-}
-
-.hero h1 {
-  font-size: 2rem;
-  font-weight: bold;
-  font-family: 'Montserrat', sans-serif;
-  letter-spacing: 0.15rem;
-  text-transform: uppercase;
-  background: linear-gradient(90deg, #f9572a, #ffc905);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.cta {
-  font-size: 1.5rem;
-  display: flex;
-  gap: 1rem;
-}
-
-.cta a {
-  display: inline-block;
-  margin-top: 1rem;
-  padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
-  background: linear-gradient(90deg, #f9572a, #ff9b05);
-  color: #ffffff;
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.cta a:hover,
-.cta a:active {
-  background: linear-gradient(90deg, #fd4715, #f9b241);
-}
-
-.cta a:first-child {
-  background: transparent;
-  font-weight: normal;
-  color: #ff9b05;
-  padding-left: 0;
-}
-
-.cta a:first-child:hover,
-.cta a:first-child:active {
-  background: transparent;
-  color: #f9b241;
-}
-
-.section {
-  display: flex;
-  flex-direction: column;
-  color: #ddd6cb;
-  font-size: 1.5rem;
-  max-width: 50rem;
-  width: 90%;
-  margin: 2rem auto;
-  text-align: center;
-}
+.cta a:last-child { padding: 0.5rem 1rem; border-radius: 0.5rem; background: linear-gradient(90deg, #f9572a, #ff9b05); color: #fff; text-decoration: none; }
+.cta a:last-child:hover { background: linear-gradient(90deg, #fd4715, #f9b241); }

@@ -1,57 +1,27 @@
-"use client";
-import styles from "./page.module.css";
-import ImagePicker from "@/components/meals/image-picker";
-import { shareMeal } from "../lib/action";
-import MealsFormSubmit from "@/components/meals/mealsFormSubmit";
-import { useFormState } from "react-dom";
+import { Suspense } from "react";
+import RecipeForm from "@/components/meals/recipe-form";
+import ui from "@/components/ui.module.css";
 
-export default function MealSharePage() {
-  const [state, formAction] = useFormState(shareMeal, { message: null });
+export const metadata = {
+  title: "Share a Recipe",
+  description: "Write down your own recipe and cook from it like any other.",
+};
 
+export default function SharePage() {
   return (
-    <>
-      <header className={styles.header}>
+    <main className={`${ui.page} ${ui.narrow}`}>
+      <header className={ui.intro}>
         <h1>
-          Share your <span className={styles.highlight}>favorite meal</span>
+          Share your <span className={ui.highlight}>favorite meal</span>
         </h1>
-        <p>Or any other meal you feel needs sharing!</p>
+        <p>Write it once, then scale it, plan it and cook from it like any other recipe here.</p>
       </header>
-      <main className={styles.main}>
-        <form className={styles.form} action={formAction}>
-          <div className={styles.row}>
-            <p>
-              <label htmlFor="name">Your name</label>
-              <input type="text" id="name" name="name" required />
-            </p>
-            <p>
-              <label htmlFor="email">Your email</label>
-              <input type="email" id="email" name="email" required />
-            </p>
-          </div>
-          <p>
-            <label htmlFor="title">Title</label>
-            <input type="text" id="title" name="title" required />
-          </p>
-          <p>
-            <label htmlFor="summary">Short Summary</label>
-            <input type="text" id="summary" name="summary" required />
-          </p>
-          <p>
-            <label htmlFor="instructions">Instructions</label>
-            <textarea
-              id="instructions"
-              name="instructions"
-              rows="10"
-              required
-            ></textarea>
-          </p>
-          <ImagePicker label="Your Image" name="image" />
-          {state.message && <p>{state.message}</p>}
-          <p className={styles.actions}>
-            <MealsFormSubmit />
-          </p>
-        </form>
-      </main>
-    </>
+      <p className={ui.notice}>
+        This site is a demo, so your recipe is saved in this browser only. It isn&apos;t published or sent to anyone.
+      </p>
+      <Suspense>
+        <RecipeForm />
+      </Suspense>
+    </main>
   );
 }

@@ -41,6 +41,7 @@ export default function ImageSlideshow() {
         <Image
           key={index}
           src={image.image}
+          sizes="(max-width: 768px) 90vw, 40rem"
           className={index === currentImageIndex ? classes.active : ""}
           alt={image.alt}
         />

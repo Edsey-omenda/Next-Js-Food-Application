@@ -1,42 +1,34 @@
-import Link from "next/link";
-import styles from "./page.module.css";
-import MealsGrid from "@/components/meals/meals-grid";
-import { getMeals } from "./lib/meals";
 import { Suspense } from "react";
+import Link from "next/link";
+import MealBrowser from "@/components/meals/meal-browser";
+import MealsGrid from "@/components/meals/meals-grid";
+import ui from "@/components/ui.module.css";
+import { meals } from "@/data/meals";
 
 export const metadata = {
   title: "All Meals",
-  description: "Browse the Delicious meals, shared by our vibrant community.",
+  description: "Search recipes by dish, ingredient, time, diet or cuisine.",
 };
 
-async function Meals() {
-  const meals = await getMeals();
-
-  return <MealsGrid meals={meals} />;
-}
-
-export default async function MealsPage() {
+export default function MealsPage() {
   return (
-    <>
-      <header className={styles.header}>
+    <main className={ui.page}>
+      <header className={ui.intro}>
         <h1>
           Delicious meals, created{" "}
-          <span className={styles.highlight}>by you</span>
+          <span className={ui.highlight}>by you</span>
         </h1>
         <p>
-          Choose your favorite recipe and cook it yourself. It is easy and fun!
-        </p>
-        <p className={styles.cta}>
-          <Link href="/meals/share">Share Your favorite Recipe</Link>
+          Choose your favorite recipe and cook it yourself, or{" "}
+          <Link className={ui.link} href="/meals/share">
+            write down your own
+          </Link>
+          .
         </p>
       </header>
-      <main className={styles.main}>
-        <Suspense
-          fallback={<p className={styles.loading}>Fetching meals...</p>}
-        >
-          <Meals />
-        </Suspense>
-      </main>
-    </>
+      <Suspense fallback={<MealsGrid meals={meals} />}>
+        <MealBrowser />
+      </Suspense>
+    </main>
   );
 }

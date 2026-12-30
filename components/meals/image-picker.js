@@ -1,65 +1,67 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
+import ui from "@/components/ui.module.css";
 import styles from "./image-picker.module.css";
 
-export default function ImagePicker({ label, name }) {
-  const [pickedImage, setPickedImage] = useState();
-  const imageRef = useRef();
+const WIDEST = 900;
 
-  function handleImageClick() {
-    imageRef.current.click();
-  }
+/** Shrinks a photo so it fits in the browser's small storage. */
+async function shrink(file) {
+  const picture = await createImageBitmap(file);
+  const scale = Math.min(1, WIDEST / Math.max(picture.width, picture.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(picture.width * scale);
+  canvas.height = Math.round(picture.height * scale);
+  const context = canvas.getContext("2d");
+  context.fillStyle = "#fff";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(picture, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/jpeg", 0.8);
+}
 
-  function handleImageChange(event) {
+export default function ImagePicker({ image, onPick }) {
+  const input = useRef(null);
+  const [error, setError] = useState("");
+
+  async function handleChange(event) {
     const file = event.target.files[0];
-
-    if (!file) {
-      setPickedImage(null);
-      return;
+    event.target.value = "";
+    if (!file) return;
+    try {
+      onPick(await shrink(file));
+      setError("");
+    } catch {
+      setError("That file couldn't be read. Try a JPG or PNG photo.");
     }
-
-    const fileReader = new FileReader();
-    fileReader.onload = () => {
-      setPickedImage(fileReader.result);
-    };
-    fileReader.readAsDataURL(file);
   }
 
   return (
-    <div className={styles.picker}>
-      <labe htmlfor="image" id={name}>
-        {label}
-      </labe>
+    <div className={ui.field}>
+      <span className={ui.label}>Photo (optional)</span>
       <div className={styles.controls}>
         <div className={styles.preview}>
-          {!pickedImage && <p>No image picked yet</p>}
-          {pickedImage && (
-            <Image
-              src={pickedImage}
-              alt="The image selected by the user"
-              fill
-            />
+          {image ? (
+            // eslint-disable-next-line @next/next/no-img-element -- a local picture, nothing to optimise
+            <img src={image} alt="The photo you picked" />
+          ) : (
+            <p>No photo yet</p>
           )}
         </div>
-        <input
-          className={styles.input}
-          type="file"
-          id={name}
-          accept="image/png, image/jpeg"
-          name={name}
-          ref={imageRef}
-          onChange={handleImageChange}
-          required
-        />
-        <button
-          className={styles.button}
-          type="button"
-          onClick={handleImageClick}
-        >
-          Pick an Image
-        </button>
+        <input className={styles.input} type="file" accept="image/png, image/jpeg, image/webp" aria-label="Photo" tabIndex={-1} ref={input} onChange={handleChange} />
+        <div>
+          <button className={`${ui.button} ${ui.quiet}`} type="button" onClick={() => input.current.click()}>
+            {image ? "Change photo" : "Pick a photo"}
+          </button>
+          {image && (
+            <p>
+              <button className={ui.textButton} type="button" onClick={() => onPick(null)}>
+                Remove photo
+              </button>
+            </p>
+          )}
+          <p role="alert">{error}</p>
+        </div>
       </div>
     </div>
   );

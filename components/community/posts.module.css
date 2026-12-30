@@ -1,0 +1,6 @@
+.posts { margin: 1rem 0 1.5rem; padding: 0; list-style: none; }
+.posts li { margin-bottom: 1rem; padding: 1.25rem 1.5rem; border-left: 4px solid #8f3a09; border-radius: 4px; background: #1c2027; overflow-wrap: anywhere; }
+.posts .mine { border-color: #ffc905; }
+.posts h3 { margin: 0; font-family: "Montserrat", sans-serif; }
+.posts p { margin: 0.4rem 0; line-height: 1.55; }
+.posts .text { white-space: pre-line; }

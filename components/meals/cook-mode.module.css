@@ -1,0 +1,15 @@
+.dialog { width: min(50rem, 94vw); max-height: 94vh; padding: clamp(1.25rem, 4vw, 2.5rem); overflow-y: auto; border: 1px solid #8f3a09; border-radius: 12px; background: #282c34; color: #ddd6cb; }
+.dialog::backdrop { background: rgba(10, 8, 7, 0.85); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.top p { margin: 0; color: #cfa69b; font-weight: bold; }
+.dialog progress { width: 100%; height: 0.5rem; accent-color: #f9572a; }
+.step { min-height: 13rem; font-size: clamp(1.25rem, 3.5vw, 1.6rem); line-height: 1.5; }
+.step h2 { margin: 0; font-family: "Montserrat", sans-serif; }
+.count { margin: 1.5rem 0 0.25rem; color: #ffb45e; font-size: 1.1rem; font-weight: bold; }
+.timers { margin: 0; padding: 0; list-style: none; }
+.timers li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.5rem; padding: 0.25rem 1rem; border-radius: 6px; background: #1c2027; }
+.timers strong { font-variant-numeric: tabular-nums; }
+.timers .done { background: #8f3a09; }
+.done button { color: #fff; }
+.announce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.controls { display: flex; justify-content: space-between; margin-top: 2rem; }
